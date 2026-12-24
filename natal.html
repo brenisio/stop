@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" sizes="32x32" href="icone-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icone-192.png">
 <link rel="apple-touch-icon" href="icone-180.png">
-<meta name="theme-color" content="#0d2a1c">
+<meta name="theme-color" content="#0f7a5f">
 <script>
   (function(){
     var sis = matchMedia('(prefers-color-scheme: dark)');
@@ -79,7 +79,7 @@
 
 /* ---------- Natal e Ano Novo: verde, vermelho e dourado por cima do tema.css ---------- */
 :root { --grape: oklch(43% .11 155); --turq: oklch(72% .15 150); --bg: oklch(96% .025 150); }
-:root[data-theme="dark"] { --grape: oklch(50% .13 155); --destaque: oklch(82% .14 150); --bg: oklch(21% .045 160); --paper: oklch(28% .045 160); --surface2: oklch(34% .04 160); }
+:root[data-theme="dark"] { --grape: var(--canary); --on-grape: var(--tinta); --destaque: oklch(90% .19 103); --bg: #0f7a5f; --paper: oklch(35% .07 165); --surface2: oklch(41% .07 165); --muted: oklch(92% .03 160); }
 .cats li { --c: oklch(83% .15 150); }
 .cats li:nth-child(5n+4) { --c: oklch(87% .07 220); }
 /* a letra sai na frente de um presente: caixa, tampa vermelha e laço */
@@ -93,7 +93,7 @@
 }
 .letter-box::after { content: ""; position: absolute; left: 18%; right: 18%; bottom: 117%; aspect-ratio: 2; background: var(--laco) center / contain no-repeat; }
 .listas { display: flex; flex-wrap: wrap; gap: 12px; }
-/* pisca-pisca no topo, fogos no fundo e Papai Noel derretendo de calor */
+/* pisca-pisca no topo, Papai Noel derretendo de calor e fogos só na tela do STOP */
 body::before, body::after, html::before { display: none; }
 .screen { padding-top: 8vh; }
 .luzes { position: fixed; inset: 0 0 auto; height: 7vh; z-index: -1; pointer-events: none; display: flex; }
@@ -105,7 +105,6 @@ body::before, body::after, html::before { display: none; }
 .luzes span:nth-child(even)::after { animation-delay: -.8s; }
 @keyframes piscar { 50% { background: var(--surface2); } }
 .fogos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-body > .fogos { position: fixed; z-index: -1; opacity: .55; }
 .fogos svg { position: absolute; width: 30vh; height: 30vh; margin: -15vh 0 0 -15vh; overflow: visible; fill: none; stroke-width: 5; stroke-linecap: round; animation: estourar 3.2s ease-out infinite; }
 @keyframes estourar { 0% { transform: scale(.05); opacity: 0; } 12% { opacity: 1; } 55% { transform: scale(1); opacity: .9; } 85%, 100% { transform: scale(1.12); opacity: 0; } }
 .noel-menu { flex: 1 1 0; min-height: 0; max-height: 42vh; width: 100%; object-fit: contain; object-position: bottom; margin-bottom: -2vh; }
@@ -126,7 +125,6 @@ body > .fogos { position: fixed; z-index: -1; opacity: .55; }
 </head>
 <body>
 <div class="luzes" id="luzes" aria-hidden="true"></div>
-<div class="fogos" aria-hidden="true"></div>
 
 <!-- CONFIG -->
 <section class="screen setup" id="setup">
