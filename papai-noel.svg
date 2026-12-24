@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 370">
+<style>
+.g{animation:cai 1.8s ease-in infinite}.g2{animation-delay:-.6s}.g3{animation-delay:-1.2s}
+@keyframes cai{0%{transform:translateY(-6px);opacity:0}25%{opacity:1}80%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.g{animation:none}}
+</style>
+<g stroke="#15121f" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<!-- prancha em pé -->
+<path d="M262 40Q312 120 306 220Q302 310 270 356H254Q222 310 218 220Q212 120 262 40Z" fill="#ffd400"/>
+<path d="M262 44V354" stroke-width="5"/>
+<path d="M216 176Q262 200 308 176V206Q262 230 218 206Z" fill="#5cc8f5"/>
+<!-- pernas e chinelos -->
+<path d="M112 296V346M184 296V346" stroke-width="32"/>
+<path d="M112 296V346M184 296V346" stroke="#ffb08f" stroke-width="20"/>
+<path d="M82 350H128V362H82ZM168 350H214V362H168Z" fill="#4fd37a"/>
+<!-- corpo -->
+<path d="M82 190Q58 262 84 300H212Q238 262 214 190Z" fill="#ffb08f"/>
+<!-- bermuda -->
+<path d="M68 262Q148 282 228 262Q230 296 218 322H160L148 304L136 322H78Q66 296 68 262Z" fill="#e5343d"/>
+<path d="M68 258Q148 278 228 258V270Q148 290 68 270Z" fill="#fff"/>
+<g fill="#ffd400" stroke="none"><circle cx="96" cy="300" r="7"/><circle cx="124" cy="296" r="5"/><circle cx="178" cy="302" r="7"/><circle cx="206" cy="294" r="5"/></g>
+<!-- braço do coco -->
+<path d="M84 208Q46 226 46 184" fill="none" stroke-width="32"/>
+<path d="M84 208Q46 226 46 184" fill="none" stroke="#ffb08f" stroke-width="20"/>
+<path d="M52 126L66 84L80 78" fill="none" stroke="#e5343d"/>
+<path d="M12 128H82Q84 180 47 180Q10 180 12 128Z" fill="#4fd37a"/>
+<ellipse cx="47" cy="128" rx="35" ry="10" fill="#fff"/>
+<path d="M4 98Q14 70 44 82Z" fill="#ff7d92"/><path d="M24 90L36 126"/>
+<!-- braço da prancha -->
+<path d="M212 208Q252 214 244 250" fill="none" stroke-width="32"/>
+<path d="M212 208Q252 214 244 250" fill="none" stroke="#ffb08f" stroke-width="20"/>
+<!-- cabeça -->
+<path d="M84 110Q66 140 78 172Q84 206 116 214Q148 244 180 214Q212 206 218 172Q230 140 212 110Z" fill="#fff"/>
+<ellipse cx="148" cy="120" rx="54" ry="42" fill="#ff9f80"/>
+<path d="M88 86Q96 18 162 18Q228 22 242 94Q224 68 206 86Z" fill="#e5343d"/>
+<rect x="76" y="72" width="144" height="28" rx="14" fill="#fff"/>
+<circle cx="242" cy="100" r="15" fill="#fff"/>
+<!-- óculos escuros -->
+<path d="M96 110H142Q142 138 119 138Q96 138 96 110ZM154 110H200Q200 138 177 138Q154 138 154 110Z" fill="#15121f"/>
+<path d="M142 114H154"/>
+<path d="M106 118L114 126M164 118L172 126" stroke="#fff" stroke-width="5"/>
+<!-- boca, bigode, nariz -->
+<path d="M124 164H172Q172 198 148 198Q124 198 124 164Z" fill="#5b1220"/>
+<path d="M134 188Q148 178 162 188Q156 197 148 197Q140 197 134 188Z" fill="#ff7d92" stroke="none"/>
+<path d="M148 156Q126 144 98 166Q122 184 148 168Q174 184 198 166Q170 144 148 156Z" fill="#fff"/>
+<circle cx="148" cy="146" r="12" fill="#ff6b5e"/>
+</g>
+<g fill="#5cc8f5" stroke="#15121f" stroke-width="4" stroke-linejoin="round">
+<path class="g" d="M64 96Q76 114 64 120Q52 114 64 96Z"/>
+<path class="g g2" d="M94 222Q104 238 94 244Q84 238 94 222Z"/>
+<path class="g g3" d="M200 218Q210 234 200 240Q190 234 200 218Z"/>
+</g>
+</svg>

@@ -78,8 +78,8 @@
 
 
 /* ---------- Natal e Ano Novo: verde, vermelho e dourado por cima do tema.css ---------- */
-:root { --grape: oklch(43% .11 155); --turq: oklch(72% .15 150); --bg: oklch(96% .025 150); --neve: oklch(82% .06 220); }
-:root[data-theme="dark"] { --grape: oklch(50% .13 155); --destaque: oklch(82% .14 150); --bg: oklch(21% .045 160); --paper: oklch(28% .045 160); --surface2: oklch(34% .04 160); --neve: oklch(96% .01 220); }
+:root { --grape: oklch(43% .11 155); --turq: oklch(72% .15 150); --bg: oklch(96% .025 150); }
+:root[data-theme="dark"] { --grape: oklch(50% .13 155); --destaque: oklch(82% .14 150); --bg: oklch(21% .045 160); --paper: oklch(28% .045 160); --surface2: oklch(34% .04 160); }
 .cats li { --c: oklch(83% .15 150); }
 .cats li:nth-child(5n+4) { --c: oklch(87% .07 220); }
 /* a letra é uma bola de árvore */
@@ -90,20 +90,45 @@
 }
 .letter-box.espera::before { background: var(--surface2); }
 .listas { display: flex; flex-wrap: wrap; gap: 12px; }
-/* neve atrás de tudo */
-.neve { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; color: var(--neve); }
-.neve span { position: absolute; top: -8vh; opacity: .7; animation: nevar linear infinite; }
-@keyframes nevar { to { transform: translate(4vw, 116vh) rotate(220deg); } }
-@media (prefers-reduced-motion: reduce) { .neve { display: none; } }
+/* pisca-pisca no topo, fogos no fundo e Papai Noel derretendo de calor */
+body::before, body::after, html::before { display: none; }
+.screen { padding-top: 8vh; }
+.luzes { position: fixed; inset: 0 0 auto; height: 7vh; z-index: -1; pointer-events: none; display: flex; }
+.luzes span { flex: 1; height: 3.4vh; border: solid var(--ink); border-width: 0 0 var(--bf); border-radius: 0 0 50% 50%; position: relative; }
+.luzes span::after {
+  content: ""; position: absolute; left: 50%; top: 100%; width: 1.7vh; height: 2.6vh; margin-left: -.85vh;
+  background: var(--l); border: var(--bf) solid var(--ink); border-radius: 40% 40% 50% 50%; animation: piscar 1.6s steps(1) infinite;
+}
+.luzes span:nth-child(even)::after { animation-delay: -.8s; }
+@keyframes piscar { 50% { background: var(--surface2); } }
+.fogos { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+body > .fogos { position: fixed; z-index: -1; opacity: .55; }
+.fogos svg { position: absolute; width: 30vh; height: 30vh; margin: -15vh 0 0 -15vh; overflow: visible; fill: none; stroke-width: 5; stroke-linecap: round; animation: estourar 3.2s ease-out infinite; }
+@keyframes estourar { 0% { transform: scale(.05); opacity: 0; } 12% { opacity: 1; } 55% { transform: scale(1); opacity: .9; } 85%, 100% { transform: scale(1.12); opacity: 0; } }
+.noel-menu { flex: 1 1 0; min-height: 0; max-height: 42vh; width: 100%; object-fit: contain; object-position: bottom; margin-bottom: -2vh; }
+.noel-rodada { position: fixed; left: 4vw; bottom: 0; height: 21vh; pointer-events: none; }
+.flash { flex-direction: column; background: oklch(62% .2 25); overflow: hidden; }
+.flash span, .flash img { position: relative; }
+.flash span { font-size: min(24vh, 22vw); line-height: 1; }
+.flash img { height: 48vh; max-width: 90vw; }
+@media (max-width: 800px) {
+  .noel-menu { flex: none; height: 190px; }
+  .luzes span:nth-child(n+10) { display: none; }
+  #round .bar { flex-wrap: nowrap; } #round .hint { display: none; }
+  #round .relogio { font-size: 26px; } #round .bar .tag { font-size: 16px; white-space: nowrap; }
+}
+@media (max-aspect-ratio: 5/4) { .noel-rodada { display: none; } }
+@media (prefers-reduced-motion: reduce) { .luzes span::after, .fogos svg { animation: none; } }
 </style>
 </head>
 <body>
-<div class="neve" id="neve" aria-hidden="true"></div>
+<div class="luzes" id="luzes" aria-hidden="true"></div>
+<div class="fogos" aria-hidden="true"></div>
 
 <!-- CONFIG -->
 <section class="screen setup" id="setup">
   <div class="bar">
-    <h1><span class="tag">🎄 STOP de fim de ano</span></h1>
+    <h1><span class="tag">🎅 STOP de fim de ano</span></h1>
     <div class="btns">
       <a class="btn small" href="folha-stop.pdf" download="folha-stop.pdf">🖨 Baixar folha</a>
       <button class="btn small" id="btnShare">📲 Compartilhar</button>
@@ -129,6 +154,7 @@
         Tempo 0 = sem cronômetro. Letras e temas não se repetem até acabar o estoque.<br>
         Atalhos: <kbd>espaço</kbd> ação principal · <kbd>F</kbd> tela cheia.
       </p>
+      <img class="noel-menu" src="papai-noel.svg" alt="Papai Noel de sunga e óculos escuros, com um coco e uma prancha">
     </div>
     <div class="card">
       <label style="flex:1">Temas possíveis (um por linha) — <span class="muted" id="catCount"></span>
@@ -152,6 +178,7 @@
       <div class="relogio" id="rTimer"></div>
     </div>
   </div>
+  <img class="noel-rodada" src="papai-noel.svg" alt="">
   <div class="barra" id="rProg"><div></div></div>
   <div class="round-main">
     <div class="letter-box espera" id="rLetter">?</div>
@@ -161,7 +188,7 @@
   <div class="hint"><kbd>espaço</kbd> ação principal · <kbd>F</kbd> tela cheia</div>
 </section>
 
-<div class="flash" id="stopOverlay"><span>STOP!</span></div>
+<div class="flash" id="stopOverlay"><div class="fogos" aria-hidden="true"></div><img src="papai-noel.svg" alt=""><span>STOP!</span></div>
 
 <script>
 const NATAL = [
@@ -490,11 +517,17 @@ document.addEventListener("keydown", e => {
   }
 });
 
-/* ---------- neve ---------- */
-$("#neve").innerHTML = Array.from({length: 18}, () => {
-  const d = 10 + Math.random()*12;
-  return `<span style="left:${Math.random()*100}%;font-size:${2 + Math.random()*2.5}vh;animation-duration:${d}s;animation-delay:-${Math.random()*d}s">❄</span>`;
-}).join("");
+/* ---------- pisca-pisca e fogos ---------- */
+const CORES = ["#ff5a5f","#ffd400","#4fd37a","#5cc8f5","#b79cff"];
+$("#luzes").innerHTML = Array.from({length: 18}, (_,i) => `<span style="--l:${CORES[i%5]}"></span>`).join("");
+document.querySelectorAll(".fogos").forEach(f => f.innerHTML = [[14,24],[38,12],[62,16],[88,30],[96,72],[30,88],[74,90]].map(([x,y],i) => {
+  const raios = Array.from({length: 12}, (_,k) => {
+    const a = k*Math.PI/6, p = d => (50+Math.cos(a)*d).toFixed(1)+" "+(50+Math.sin(a)*d).toFixed(1);
+    return `M${p(k%2?20:26)}L${p(k%2?38:48)}`;
+  }).join("");
+  const cor = f.closest(".flash") ? ["#ffd400","#fff"][i%2] : CORES[i%5];
+  return `<svg viewBox="0 0 100 100" style="left:${x}%;top:${y}%;stroke:${cor};animation-delay:-${(i*1.3%3.2).toFixed(1)}s"><path d="${raios}"/></svg>`;
+}).join(""));
 
 /* ---------- start ---------- */
 ({setup:renderSetup, round:enterRound}[S.phase] || renderSetup)();

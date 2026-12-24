@@ -8,6 +8,7 @@ Stop que só precisa de papel e caneta: a página sorteia os temas e a letra (ht
 - `folha-stop.html` / `folha-stop.pdf`: folha individual A4 deitada, preto e branco, frente e verso: 8 rodadas de 5 temas na frente e a final (4 rodadas) no verso. O PDF é gerado com `google-chrome --headless=new --no-pdf-header-footer --print-to-pdf=folha-stop.pdf folha-stop.html`; o botão "Baixar folha" do Stop baixa o PDF.
 - `stop.html`: redireciona o link antigo pro `index.html`.
 - `tema.css`: visual compartilhado.
+- `papai-noel.svg`: Papai Noel de praia do `natal.html` (desenho próprio).
 - `og-stop.png` / `icone-*.png`: banner do preview ao compartilhar e ícone do Stop. Fontes em `banner-src/`, geradas com screenshot do Chrome headless (1200×630 e 512×512).
 
 Atalhos: `F` tela cheia, `espaço` ação principal. O progresso fica salvo no navegador.
